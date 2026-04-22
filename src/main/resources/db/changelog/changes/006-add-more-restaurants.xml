@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="006-add-more-restaurants" author="ivan">
+        <comment>Ajout de 5 nouveaux restaurants avec leurs plats</comment>
+
+        <!-- ========================================
+             Restaurant 4 : Pho Vietnam
+             ======================================== -->
+        <insert tableName="restaurants">
+            <column name="name" value="Pho Vietnam"/>
+            <column name="address" value="234 Boulevard des Récollets, Trois-Rivières"/>
+            <column name="cuisine" value="Vietnamien"/>
+            <column name="category" value="Vietnamien"/>
+            <column name="description" value="Cuisine vietnamienne authentique, soupes Pho et rouleaux de printemps"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1555939594-58d7cb561ad1"/>
+            <column name="delivery_time" value="35-45 min"/>
+            <column name="minimum_order" valueNumeric="18.00"/>
+            <column name="rating" valueNumeric="4.6"/>
+            <column name="owner_id" valueNumeric="2"/>
+        </insert>
+
+        <!-- Plats Pho Vietnam -->
+        <insert tableName="dishes">
+            <column name="name" value="Pho Bœuf Traditionnel"/>
+            <column name="description" value="Soupe de nouilles au bœuf, herbes fraîches, bouillon mijoté 24h"/>
+            <column name="price" valueNumeric="14.50"/>
+            <column name="category" value="Soupe"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1591814468924-caf88d1232e1"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="4"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Rouleaux de Printemps"/>
+            <column name="description" value="Crevettes, vermicelles, légumes croquants, sauce cacahuète"/>
+            <column name="price" valueNumeric="9.50"/>
+            <column name="category" value="Entrée"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1594756202469-9ff9799b2e4e"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="4"/>
+        </insert>
+
+        <!-- ========================================
+             Restaurant 5 : Tacos El Pueblo
+             ======================================== -->
+        <insert tableName="restaurants">
+            <column name="name" value="Tacos El Pueblo"/>
+            <column name="address" value="567 Rue Notre-Dame, Trois-Rivières"/>
+            <column name="cuisine" value="Mexicain"/>
+            <column name="category" value="Mexicain"/>
+            <column name="description" value="Tacos authentiques, burritos géants et nachos maison"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1565299507177-b0ac66763828"/>
+            <column name="delivery_time" value="25-35 min"/>
+            <column name="minimum_order" valueNumeric="15.00"/>
+            <column name="rating" valueNumeric="4.4"/>
+            <column name="owner_id" valueNumeric="2"/>
+        </insert>
+
+        <!-- Plats Tacos El Pueblo -->
+        <insert tableName="dishes">
+            <column name="name" value="Tacos Al Pastor"/>
+            <column name="description" value="Porc mariné, ananas grillé, coriandre, oignon, tortilla maïs"/>
+            <column name="price" valueNumeric="4.50"/>
+            <column name="category" value="Tacos"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="5"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Burrito Carnitas"/>
+            <column name="description" value="Porc effiloché, riz, haricots noirs, guacamole, fromage"/>
+            <column name="price" valueNumeric="13.00"/>
+            <column name="category" value="Burrito"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1626700051175-6818013e1d4f"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="5"/>
+        </insert>
+
+        <!-- ========================================
+             Restaurant 6 : Le Gourmet Français
+             ======================================== -->
+        <insert tableName="restaurants">
+            <column name="name" value="Le Gourmet Français"/>
+            <column name="address" value="890 Rue Laviolette, Trois-Rivières"/>
+            <column name="cuisine" value="Français"/>
+            <column name="category" value="Français"/>
+            <column name="description" value="Cuisine française raffinée, bœuf bourguignon et coq au vin"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1414235077428-338989a2e8c0"/>
+            <column name="delivery_time" value="45-60 min"/>
+            <column name="minimum_order" valueNumeric="25.00"/>
+            <column name="rating" valueNumeric="4.8"/>
+            <column name="owner_id" valueNumeric="2"/>
+        </insert>
+
+        <!-- Plats Le Gourmet Français -->
+        <insert tableName="dishes">
+            <column name="name" value="Bœuf Bourguignon"/>
+            <column name="description" value="Bœuf mijoté au vin rouge, lardons, champignons, purée maison"/>
+            <column name="price" valueNumeric="22.00"/>
+            <column name="category" value="Plat principal"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1600891964092-4316c288032e"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="6"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Crème Brûlée"/>
+            <column name="description" value="Crème vanillée, sucre caramélisé croustillant"/>
+            <column name="price" valueNumeric="8.50"/>
+            <column name="category" value="Dessert"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="6"/>
+        </insert>
+
+        <!-- ========================================
+             Restaurant 7 : Curry Palace India
+             ======================================== -->
+        <insert tableName="restaurants">
+            <column name="name" value="Curry Palace India"/>
+            <column name="address" value="321 Rue Hart, Trois-Rivières"/>
+            <column name="cuisine" value="Indien"/>
+            <column name="category" value="Indien"/>
+            <column name="description" value="Spécialités indiennes, curry, tandoori et naan au beurre"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1585937421612-70a008356fbe"/>
+            <column name="delivery_time" value="40-50 min"/>
+            <column name="minimum_order" valueNumeric="20.00"/>
+            <column name="rating" valueNumeric="4.7"/>
+            <column name="owner_id" valueNumeric="2"/>
+        </insert>
+
+        <!-- Plats Curry Palace India -->
+        <insert tableName="dishes">
+            <column name="name" value="Chicken Tikka Masala"/>
+            <column name="description" value="Poulet tandoori, sauce tomate crémeuse épicée, riz basmati"/>
+            <column name="price" valueNumeric="16.50"/>
+            <column name="category" value="Curry"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1565557623262-b51c2513a641"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="7"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Naan au Fromage"/>
+            <column name="description" value="Pain indien fourré au fromage, cuit au four tandoor"/>
+            <column name="price" valueNumeric="5.50"/>
+            <column name="category" value="Accompagnement"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1601050690597-df0568f70950"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="7"/>
+        </insert>
+
+        <!-- ========================================
+             Restaurant 8 : Chez Mama Mia
+             ======================================== -->
+        <insert tableName="restaurants">
+            <column name="name" value="Chez Mama Mia"/>
+            <column name="address" value="654 Rue Royale, Trois-Rivières"/>
+            <column name="cuisine" value="Italien"/>
+            <column name="category" value="Italien"/>
+            <column name="description" value="Trattoria familiale, pâtes fraîches et risotto crémeux"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1555396273-367ea4eb4db5"/>
+            <column name="delivery_time" value="30-40 min"/>
+            <column name="minimum_order" valueNumeric="16.00"/>
+            <column name="rating" valueNumeric="4.5"/>
+            <column name="owner_id" valueNumeric="2"/>
+        </insert>
+
+        <!-- Plats Chez Mama Mia -->
+        <insert tableName="dishes">
+            <column name="name" value="Risotto aux Champignons"/>
+            <column name="description" value="Riz arborio crémeux, champignons porcini, parmesan"/>
+            <column name="price" valueNumeric="15.50"/>
+            <column name="category" value="Pâtes"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1476124369491-b79689b189e6"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="8"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Tiramisu Maison"/>
+            <column name="description" value="Mascarpone, café, cacao, biscuits imbibés"/>
+            <column name="price" valueNumeric="7.50"/>
+            <column name="category" value="Dessert"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="8"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>

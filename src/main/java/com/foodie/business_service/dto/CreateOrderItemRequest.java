@@ -1,0 +1,23 @@
+package com.foodie.business_service.dto;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * DTO pour ajouter un item à une commande
+ */
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class CreateOrderItemRequest {
+
+    @NotNull(message = "L'ID du plat est requis")
+    private Long dishId;
+
+    @NotNull(message = "La quantité est requise")
+    @Min(value = 1, message = "La quantité doit être au moins 1")
+    private Integer quantity;
+}

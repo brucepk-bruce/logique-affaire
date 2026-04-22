@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="005-seed-initial-data" author="ivan">
+        <comment>Insertion de données initiales - Restaurants et Plats</comment>
+
+        <!-- Restaurant 1 : Pizza Napoli -->
+        <insert tableName="restaurants">
+            <column name="name" value="Pizza Napoli"/>
+            <column name="address" value="123 Rue de la Paix, Trois-Rivières"/>
+            <column name="cuisine" value="Italien"/>
+            <column name="category" value="Italien"/>
+            <column name="description" value="Pizzeria authentique avec des recettes traditionnelles italiennes"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f"/>
+            <column name="delivery_time" value="30-45 min"/>
+            <column name="minimum_order" valueNumeric="15.00"/>
+            <column name="rating" valueNumeric="4.5"/>
+            <column name="owner_id" valueNumeric="2"/>
+        </insert>
+
+        <!-- Restaurant 2 : Sushi Palace -->
+        <insert tableName="restaurants">
+            <column name="name" value="Sushi Palace"/>
+            <column name="address" value="456 Boulevard des Forges, Trois-Rivières"/>
+            <column name="cuisine" value="Japonais"/>
+            <column name="category" value="Japonais"/>
+            <column name="description" value="Sushi frais et spécialités japonaises"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351"/>
+            <column name="delivery_time" value="40-50 min"/>
+            <column name="minimum_order" valueNumeric="20.00"/>
+            <column name="rating" valueNumeric="4.7"/>
+            <column name="owner_id" valueNumeric="2"/>
+        </insert>
+
+        <!-- Restaurant 3 : Burger House -->
+        <insert tableName="restaurants">
+            <column name="name" value="Burger House"/>
+            <column name="address" value="789 Rue des Prairies, Trois-Rivières"/>
+            <column name="cuisine" value="Américain"/>
+            <column name="category" value="Burger"/>
+            <column name="description" value="Burgers gourmets et frites maison"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1550547660-d9450f859349"/>
+            <column name="delivery_time" value="25-35 min"/>
+            <column name="minimum_order" valueNumeric="12.00"/>
+            <column name="rating" valueNumeric="4.3"/>
+            <column name="owner_id" valueNumeric="2"/>
+        </insert>
+
+        <!-- Plats pour Pizza Napoli (restaurant_id = 1) -->
+        <insert tableName="dishes">
+            <column name="name" value="Pizza Margherita"/>
+            <column name="description" value="Tomate, mozzarella, basilic frais"/>
+            <column name="price" valueNumeric="12.50"/>
+            <column name="category" value="Pizza"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1574071318508-1cdbab80d002"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Pizza Pepperoni"/>
+            <column name="description" value="Tomate, mozzarella, pepperoni épicé"/>
+            <column name="price" valueNumeric="14.00"/>
+            <column name="category" value="Pizza"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1628840042765-356cda07504e"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Pasta Carbonara"/>
+            <column name="description" value="Pâtes fraîches, lardons, crème, parmesan"/>
+            <column name="price" valueNumeric="13.50"/>
+            <column name="category" value="Pâtes"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1612874742237-6526221588e3"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="1"/>
+        </insert>
+
+        <!-- Plats pour Sushi Palace (restaurant_id = 2) -->
+        <insert tableName="dishes">
+            <column name="name" value="California Roll"/>
+            <column name="description" value="Avocat, surimi, concombre, sésame"/>
+            <column name="price" valueNumeric="8.50"/>
+            <column name="category" value="Maki"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="2"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Sashimi Mixte"/>
+            <column name="description" value="Saumon, thon, daurade, 12 pièces"/>
+            <column name="price" valueNumeric="18.00"/>
+            <column name="category" value="Sashimi"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1563612116625-3012372fccce"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="2"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Tempura Crevettes"/>
+            <column name="description" value="Crevettes panées croustillantes, sauce soja"/>
+            <column name="price" valueNumeric="11.50"/>
+            <column name="category" value="Entrée"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="2"/>
+        </insert>
+
+        <!-- Plats pour Burger House (restaurant_id = 3) -->
+        <insert tableName="dishes">
+            <column name="name" value="Classic Burger"/>
+            <column name="description" value="Steak haché, cheddar, laitue, tomate, oignon"/>
+            <column name="price" valueNumeric="10.00"/>
+            <column name="category" value="Burger"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1568901346375-23c9450c58cd"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="3"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Bacon Burger"/>
+            <column name="description" value="Steak haché, bacon croustillant, cheddar, sauce BBQ"/>
+            <column name="price" valueNumeric="12.50"/>
+            <column name="category" value="Burger"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1553979459-d2229ba7433b"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="3"/>
+        </insert>
+
+        <insert tableName="dishes">
+            <column name="name" value="Frites Maison"/>
+            <column name="description" value="Pommes de terre fraîches coupées main"/>
+            <column name="price" valueNumeric="4.50"/>
+            <column name="category" value="Accompagnement"/>
+            <column name="image_url" value="https://images.unsplash.com/photo-1573080496219-bb080dd4f877"/>
+            <column name="available" valueBoolean="true"/>
+            <column name="restaurant_id" valueNumeric="3"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
