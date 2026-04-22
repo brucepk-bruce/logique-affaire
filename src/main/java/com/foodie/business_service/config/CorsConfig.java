@@ -21,8 +21,8 @@ public class CorsConfig {
         // Autoriser ces origines (Angular dev + prod)
         configuration.setAllowedOrigins(Arrays.asList(
                 "http://localhost:4200",
-                "https://foodie-delivery-f4d8d.web.app",           // ✅ TON URL
-                "https://foodie-delivery-f4d8d.firebaseapp.com"     // Alternative Firebase
+                "https://foodie-delivery-f4d8d.web.app",
+                "https://foodie-delivery-f4d8d.firebaseapp.com"
         ));
 
         // Autoriser ces méthodes HTTP

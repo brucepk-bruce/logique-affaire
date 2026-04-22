@@ -118,7 +118,7 @@ public class OrderController {
     }
 
     /**
-     * DELETE /api/orders/{id} - Annuler une commande
+     * DELETE /api/orders/{id} - Annuler une commande.
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<?> cancelOrder(
